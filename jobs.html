@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Listings - CareerBridge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<!-- Bootstrap Icons for location & company -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<!-- AOS Animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">CareerBridge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="jobs.html">Job Listings</a></li>
+        <li class="nav-item"><a class="nav-link" href="apply.html">Apply</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2 class="mb-3 text-center">Job Listings</h2>
+
+  <!-- Filters & Search -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-2">
+      <input type="text" id="search" placeholder="Search by job title or company" class="form-control">
+    </div>
+    <div class="col-md-4 mb-2">
+      <select id="filter" class="form-control">
+        <option value="all">All Locations</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+        <option value="Remote">Remote</option>
+      </select>
+    </div>
+    <div class="col-md-4 mb-2">
+      <select id="typeFilter" class="form-control">
+        <option value="all">All Types</option>
+        <option value="Remote">Remote</option>
+        <option value="Onsite">Onsite</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Job Cards -->
+  <div class="row" id="jobsContainer"></div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center p-3 mt-5">
+  <p>© 2026 CareerBridge | All Rights Reserved</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000,easing:'ease-in-out',once:true});
+
+const jobs = [
+  {title:"Frontend Developer", company:"TechSoft", location:"Karachi", type:"Remote"},
+  {title:"Junior Web Developer", company:"DevHub", location:"Lahore", type:"Onsite"},
+  {title:"UI Designer", company:"Creative Labs", location:"Remote", type:"Remote"},
+  {title:"Backend Developer", company:"CodeWorks", location:"Islamabad", type:"Onsite"},
+  {title:"QA Tester", company:"SoftTest", location:"Remote", type:"Remote"},
+  {title:"IT Support", company:"TechCare", location:"Karachi", type:"Onsite"},
+  {title:"Data Analyst", company:"DataMind", location:"Remote", type:"Remote"},
+  {title:"Digital Marketing Intern", company:"Marketify", location:"Lahore", type:"Onsite"}
+];
+
+const container = document.getElementById("jobsContainer");
+
+function displayJobs(list){
+  container.innerHTML = "";
+  list.forEach(job => {
+    const badgeColor = job.type === "Remote" ? "success" : "primary";
+    container.innerHTML += `
+      <div class="col-md-4 mb-4" data-aos="fade-up">
+        <div class="card p-3 shadow-sm">
+          <h5>${job.title}</h5>
+          <p><i class="bi bi-building"></i> ${job.company}</p>
+          <p><i class="bi bi-geo-alt"></i> ${job.location}</p>
+          <span class="badge bg-${badgeColor}">${job.type}</span>
+          <a href="apply.html" class="btn btn-success mt-3 w-100">Apply Now</a>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Initial display
+displayJobs(jobs);
+
+// Search filter
+document.getElementById("search").addEventListener("input", function(){
+  let value = this.value.toLowerCase();
+  let filtered = jobs.filter(job => job.title.toLowerCase().includes(value) || job.company.toLowerCase().includes(value));
+  displayJobs(filtered);
+});
+
+// Location filter
+document.getElementById("filter").addEventListener("change", function(){
+  let location = this.value;
+  let filtered = jobs.filter(job => (location === "all") || (job.location === location));
+  displayJobs(filtered);
+});
+
+// Job type filter
+document.getElementById("typeFilter").addEventListener("change", function(){
+  let type = this.value;
+  let filtered = jobs.filter(job => (type === "all") || (job.type === type));
+  displayJobs(filtered);
+});
+</script>
+</body>
+</html>

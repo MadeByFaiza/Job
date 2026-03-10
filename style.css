@@ -1,0 +1,151 @@
+/* ================= NAVBAR ================= */
+.navbar{
+  font-family: 'Segoe UI', sans-serif;
+}
+.navbar .nav-link{
+  color: #fff !important;
+  transition: 0.3s;
+}
+.navbar .nav-link:hover, .navbar .nav-link.active{
+  color: #27AE60 !important;
+}
+
+/* ================= HERO SECTIONS ================= */
+.hero{
+  height: 500px;
+  background-image: url('https://www.betterup.com/hs-fs/hubfs/Happy-collegues-working-on-project-together-workplace-environments.jpg?width=964&height=643&name=Happy-collegues-working-on-project-together-workplace-environments.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-about{
+  height: 400px;
+  background-image: url('https://images.squarespace-cdn.com/content/v1/5803bc249de4bb01bc022766/1626384991618-7PWMPGQF0NA1OUFSKRUK/2.+productive+working+environment.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero .overlay, .hero-about .overlay{
+  background-color: rgba(0,0,0,0.6);
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* Hero CTA Button */
+.hero .btn, .hero-about .btn{
+  background-color: #27AE60;
+  border:none;
+  transition: 0.3s;
+}
+.hero .btn:hover, .hero-about .btn:hover{
+  background-color: #1E8449;
+  transform: scale(1.05);
+}
+
+/* ================== CARDS ================== */
+/* Stats Cards / How It Works */
+.stats-card{
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+  background: linear-gradient(145deg, #F0F8FF, #DCEFFF);
+  text-align: center;
+}
+.stats-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  background: linear-gradient(145deg, #DCEFFF, #CFE5FF);
+}
+
+/* ================== JOB LISTING CARDS ================== */
+#jobsContainer .card{
+  border:none;
+  border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  padding:20px;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+  background-color: #F0F8FF; /* Light blue background */
+}
+#jobsContainer .card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  background-color: #E6F2FF; /* Slightly darker blue on hover */
+}
+
+/* Apply Button */
+#jobsContainer .btn-success{
+  background-color:#27AE60;
+  border:none;
+  transition: 0.3s;
+}
+#jobsContainer .btn-success:hover{
+  background-color:#1E8449;
+  transform: scale(1.05);
+}
+
+/* Badges */
+.badge-success{ background-color: #27AE60 !important; } /* Remote */
+.badge-primary{ background-color: #2980B9 !important; } /* Onsite */
+
+/* ================== FORM STYLING ================== */
+form label{
+  font-weight: 500;
+}
+form input, form select, form textarea{
+  border-radius: 8px;
+  border:1px solid #ccc;
+  padding:10px;
+  transition: 0.3s;
+}
+form input:focus, form select:focus, form textarea:focus{
+  border-color: #27AE60;
+  outline:none;
+}
+form .btn{
+  background-color: #27AE60;
+  border:none;
+  transition: 0.3s;
+}
+form .btn:hover{
+  background-color: #1E8449;
+  transform: scale(1.05);
+}
+
+/* ================== FOOTER ================== */
+footer{
+  background-color:#222;
+  color:#fff;
+  padding:20px 0;
+  font-size:14px;
+}
+
+/* ================== ANIMATIONS ================== */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== RESPONSIVE ================== */
+@media(max-width:768px){
+  .hero, .hero-about{
+    height: 300px;
+  }
+  .hero .overlay, .hero-about .overlay{
+    padding: 20px;
+  }
+  #jobsContainer .card, .stats-card{
+    padding: 15px;
+  }
+}

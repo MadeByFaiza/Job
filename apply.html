@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apply - CareerBridge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">CareerBridge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="./about.html">About</a> </li>
+        <li class="nav-item"><a class="nav-link" href="jobs.html">Job Listings</a></li>
+        <li class="nav-item"><a class="nav-link active" href="apply.html">Apply</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Apply for Job</h2>
+
+  <form id="applyForm">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" id="name" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" id="email" class="form-control">
+    </div>
+    <div class="mb-3">
+  <label for="jobSelect" class="form-label">Select Job</label>
+  <select class="form-control" id="jobSelect" required>
+    <option value="">-- Choose a job --</option>
+    <option value="Frontend Developer">Frontend Developer</option>
+    <option value="Junior Web Developer">Junior Web Developer</option>
+    <option value="UI Designer">UI Designer</option>
+    <option value="Backend Developer">Backend Developer</option>
+    <option value="QA Tester">QA Tester</option>
+    <option value="IT Support">IT Support</option>
+    <option value="Data Analyst">Data Analyst</option>
+    <option value="Digital Marketing Intern">Digital Marketing Intern</option>
+  </select>
+</div>
+    <div class="mb-3">
+      <label class="form-label">Upload Resume</label>
+      <input type="file" class="form-control">
+    </div>
+    <button class="btn btn-success w-100">Submit</button>
+  </form>
+
+  <div id="message" class="mt-3"></div>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
